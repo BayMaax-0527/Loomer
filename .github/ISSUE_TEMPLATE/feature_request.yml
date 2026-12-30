@@ -1,0 +1,26 @@
+name: Feature Request / 功能建议
+description: Propose an improvement, domain preset, benchmark adapter, or framework integration
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Loomer aims to stay lightweight (zero native C++ deps, `zod` only at runtime) and composable.
+        Loomer 坚持轻量、零原生编译依赖、可组合的工程理念，欢迎提出真实 Agent 场景需求！
+
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Agent Scenario & Pain Point / 真实场景与痛点
+      placeholder: What agent workflow are you building and where does current memory/triage/delivery fall short?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or Behavior / 期望的接口或行为
+      placeholder: Describe the API, subpath, or integration hook...
+    validations:
+      required: true

@@ -1,0 +1,56 @@
+name: Bug Report / 缺陷反馈
+description: Report a reproducible bug, edge case, or runtime issue in Loomer
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! For security vulnerabilities, please report privately via [Security Advisories](https://github.com/BayMaax-0527/loomer/security/advisories/new).
+        感谢反馈！若涉及安全漏洞，请勿公开发布，改用 Security Advisories 私密上报。
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem Description / 问题描述
+      placeholder: Expected vs. actual behavior...
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction / 最小复现步骤
+      placeholder: Code snippet or CLI invocation...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime & SQLite Driver / 运行时与 SQLite 驱动
+      options:
+        - Node.js 24+ (node:sqlite)
+        - Node.js 22.13+ (node:sqlite)
+        - Node.js 20 LTS (better-sqlite3)
+        - Bun (bun:sqlite)
+        - Python / Go / Rust via loomer-mcp --http
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected Subpath / 所属子模块
+      options:
+        - "@loomer/core/memory"
+        - "@loomer/core/ldce"
+        - "@loomer/core/proactive"
+        - "@loomer/core/delivery"
+        - "@loomer/core/mcp"
+        - "@loomer/core/storage"
+        - "@loomer/core/privacy"
+        - "@loomer/core/eval"
+    validations:
+      required: true

@@ -1,0 +1,112 @@
+{
+  "name": "@loomer/core",
+  "version": "0.1.0",
+  "description": "Local-first evidence memory, declarative structured cognition (LDCE), proactive triage, and safe action ledger engine for any AI agent.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "main": "./dist/Index.js",
+  "types": "./dist/Index.d.ts",
+  "bin": {
+    "loomer-mcp": "./bin/LoomerMcp.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/Index.d.ts",
+      "import": "./dist/Index.js",
+      "default": "./dist/Index.js"
+    },
+    "./ldce": {
+      "types": "./dist/ldce/Index.d.ts",
+      "import": "./dist/ldce/Index.js",
+      "default": "./dist/ldce/Index.js"
+    },
+    "./memory": {
+      "types": "./dist/memory/Index.d.ts",
+      "import": "./dist/memory/Index.js",
+      "default": "./dist/memory/Index.js"
+    },
+    "./proactive": {
+      "types": "./dist/proactive/Index.d.ts",
+      "import": "./dist/proactive/Index.js",
+      "default": "./dist/proactive/Index.js"
+    },
+    "./delivery": {
+      "types": "./dist/delivery/Index.d.ts",
+      "import": "./dist/delivery/Index.js",
+      "default": "./dist/delivery/Index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/Index.d.ts",
+      "import": "./dist/mcp/Index.js",
+      "default": "./dist/mcp/Index.js"
+    },
+    "./eval": {
+      "types": "./dist/eval/Index.d.ts",
+      "import": "./dist/eval/Index.js",
+      "default": "./dist/eval/Index.js"
+    },
+    "./storage": {
+      "types": "./dist/storage/Index.d.ts",
+      "import": "./dist/storage/Index.js",
+      "default": "./dist/storage/Index.js"
+    },
+    "./privacy": {
+      "types": "./dist/privacy/Index.d.ts",
+      "import": "./dist/privacy/Index.js",
+      "default": "./dist/privacy/Index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin/LoomerMcp.mjs",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "mcp": "node --import tsx bin/LoomerMcp.ts",
+    "example:memory": "node --import tsx examples/ByoLoopMemory.ts",
+    "example:proactive": "node --import tsx examples/ProactiveAgent.ts",
+    "example:delivery": "node --import tsx examples/SafeDelivery.ts",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "ai-agent",
+    "agent-memory",
+    "bi-temporal",
+    "structured-outputs",
+    "zod",
+    "json-schema",
+    "proactive-agent",
+    "mcp",
+    "sqlite",
+    "local-first",
+    "typescript"
+  ],
+  "author": "BayMaax-0527 & Loomer Contributors",
+  "homepage": "https://github.com/BayMaax-0527/loomer#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BayMaax-0527/loomer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BayMaax-0527/loomer/issues"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.3"
+  }
+}
