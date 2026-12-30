@@ -32,6 +32,33 @@
 
 ---
 
+## 整体架构
+
+```mermaid
+flowchart BT
+  STORAGE["@loomer/core/storage<br/>跨运行时 SyncSqliteDriver（Node / BetterSqlite3 / Bun）<br/>自适应短词 FTS5 · 3 表纯净核心 · 六边形端口"]
+  PRIVACY["@loomer/core/privacy<br/>全球 PII 与密钥脱敏（含中国大陆包）· 中英文停用词"]
+  LDCE["@loomer/core/ldce<br/>Zod 4 三态 Schema 编译器 · LoomSignature<br/>双语编译策略 · 5 套领域预设 · 6 轮正交解码器"]
+
+  MEM["@loomer/core/memory<br/>3 表双时态证据记忆 · 跨源别名图 · 1-Hop 图检索<br/>权威主体纠偏锁 · 睡眠期折叠 · BYO-Loop SDK"]
+  PRO["@loomer/core/proactive<br/>主动分诊与 20-30m 收敛窗 · 可选卡片投影插件<br/>KV-Cache + CaMeL 编译器 · AirGap 联网防火墙"]
+  DEL["@loomer/core/delivery<br/>ActionJournal CAS + 一次性 permit() · 双模型委托审核<br/>外发敏感披露守卫 · 通用 TransportAdapterPort"]
+
+  MCP["@loomer/core/mcp<br/>零额外依赖 stdio & 本机 127.0.0.1 HTTP/REST 网关"]
+  EVAL["@loomer/core/eval<br/>7 项定量红线记分卡 · GEPA-Lite 策略校准<br/>LoCoMo & LongMemEval 公开评测桥接"]
+
+  STORAGE --> MEM
+  PRIVACY --> MEM
+  LDCE --> MEM
+  MEM --> PRO
+  STORAGE --> DEL
+  LDCE --> DEL
+  MEM --> MCP
+  DEL --> MCP
+  MEM --> EVAL
+  LDCE --> EVAL
+```
+
 ## 核心子路径一览
 
 | 子路径 | 能力定位 |
